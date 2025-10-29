@@ -1,0 +1,131 @@
+@charset "UTF-8";
+
+.area-weekly {
+    border-left: 0.1rem solid #c7c5c5;
+}
+
+.area-weekly .table-header {
+    display: flex; /* Flexbox コンテナとして設定 */
+    justify-content: space-between; /* 左側の要素と右側の要素の間にスペースを作る */
+    align-items: center;
+    width: 100%;
+    font-size: 1.3rem;
+    padding-bottom: 10px;
+    padding-top: 5px;
+    height: 40px;
+}
+
+.area-weekly .header-cell,
+.area-weekly .schedule-list,
+.area-weekly .transition {
+    flex: none;
+}
+
+.area-weekly .transition {
+	margin-left: 5rem;
+	margin-right: 5rem;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.area-weekly .schedule-list {
+	margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.area-weekly .table-row,
+.area-weekly .weekly-row,
+.area-weekly .calendar-row {
+    display: table;
+    width: 100%; 
+    table-layout: fixed;
+}
+
+.calendar-row {
+	height: 10.5rem;
+}
+
+.weekly-row {
+    height: 50px;
+}
+
+.area-weekly .table-header .header-cell {
+    display: inline-table;
+    margin-left: 0.25rem;
+}
+.area-weekly .table-header .header-cell:nth-of-type(3) {
+    padding-left: 0.5rem;
+    width: 20rem;
+}
+
+.area-weekly .weekly-cell,
+.area-weekly .user-cell {
+    display: table-cell;
+    border: 0.1rem solid #c7c5c5;
+    padding: 0.5rem;
+    text-align: center;
+    vertical-align: middle;
+}
+.area-weekly .week-cell {
+    display: table-cell;
+    border: 0.1rem solid #c7c5c5;
+    padding-top: 0.2rem;
+    text-align: center;
+    vertical-align: top;
+}
+
+.area-weekly .weekly-row .weekly-cell {
+    width: 14%;
+    text-align: center;
+    vertical-align: middle;
+}
+.area-weekly .calendar-row .date-cell {
+    width: 14%;
+    text-align: center;
+    vertical-align: top;
+}
+
+.area-weekly .schedule {
+    margin-top: 0.5rem;
+}
+
+.area-weekly .table-header .header-cell:nth-child(-n+2) {
+    width: 2rem;
+    text-align: center;
+    border: 0.1rem solid #c7c5c5;
+    border-radius: 0.25rem;
+}
+.area-weekly .table-header .header-cell:nth-child(-n+2) div:hover {
+    background-color: #c7c5c5;
+}
+
+.area-weekly  .schedule {
+    font-size:0.8rem;
+    text-align:left;
+    color:#000;
+    border-radius:0.25rem;
+    margin:0.15rem;
+    padding:0.1rem 0.2rem;
+    user-select: none;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.area-weekly .today {
+    background-color:blue;
+    color:#fff;
+}
+.even-row {
+  background-color: #f2f2f2; 
+}
+
+.calendar {
+    max-height: calc(100vh - 243.9px);
+    overflow: auto;
+}
+.calendar::-webkit-scrollbar {
+    display: none;
+}

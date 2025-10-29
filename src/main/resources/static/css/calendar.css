@@ -1,0 +1,328 @@
+/*---------------------------------------------------*/
+.calendar-container {
+	font-size: 1.2rem;
+}
+.calendar-area {
+    display:table;
+    width:100%;
+    height: calc(100vh - 87.59px);
+    margin:0;
+    padding:0;
+}
+.calendar-area li {
+    display:table-cell;
+}
+/*---------------------------------------------------*/
+.area-sub {
+    font-size:0.875rem;
+    width: 16rem;
+    text-align:center;
+    padding-left:0.5rem;
+}
+.sub-wrap {
+	height: 15rem;
+}
+.area-sub table tbody tr th,
+.area-sub table tbody tr td {
+    text-align:center;
+    width:1.8rem;
+    height:1.8rem;
+    padding:0;
+}
+.area-sub table tbody tr td:hover div {
+    background-color:#c7c5c5;
+    border-radius:50%;
+    padding:0.2rem;
+    width:1.3rem;
+    height:1.3rem;
+}
+.area-sub table tbody tr:nth-of-type(1) td:hover div {
+    background-color:#c7c5c5;
+    border-radius:0.25rem;
+}
+.area-sub table tbody tr td.today div {
+    background-color:blue;
+    color:#fff;
+    border-radius:50%;
+    padding:0.2rem;
+}
+/*---------------------------------------------------*/
+.users-list {
+	margin-top: 1rem;
+}
+.users-list ul {
+    padding-left: 0;
+	margin: 0.5rem;
+	height: 1.7rem;
+    list-style-type: none;
+}
+.users-list li {
+    text-align: left;
+}
+/*---------------------------------------------------*/
+.not-this-month {
+    color: #c7c5c5;
+}
+.not-this-month .schedule-box {
+    color: gray;
+}
+.not-this-month:hover {
+    color: #000;
+}
+
+.day-cell {
+	overflow: hidden;
+}
+.days {
+    padding-top: 0.25rem;
+    height:35px;
+}
+/*---------------------------------------------------*/
+#holiday {
+    background-color: #FFEBEE;
+}
+/*---------------------------------------------------*/
+.calendar-button {
+	user-select: none;
+}
+#prevMonth #nextMonth {
+	font-weight: 700;
+}
+#prevMonthButton #prevWeekMButton {
+	padding-right: 5px;
+}
+#nextMonthButton #nextWeekButton {
+	padding-left: 5px;
+}
+/*---------------------------------------------------*/
+.schedule-content {
+    display: none;
+    position: absolute;
+    text-align: left;
+    width: 18rem;
+    max-height: 13rem;
+    background-color: #fff;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    padding: 8px;
+    font-size: 0.8rem;
+    box-shadow: 2px 4px rgba(0, 0, 0, 0.18);
+    white-space: pre-wrap;
+}
+.additional-schedules {
+	font-size:0.8rem;
+    text-align:left;
+    background-color:gray;
+    border-radius:0.25rem;
+    margin:0.15rem;
+    padding:0.1rem 0.2rem;
+    user-select: none;
+    color: #fff;
+    cursor: pointer;
+}
+
+#schedule-popup {
+    position: absolute;
+    width: 15rem;
+    color: #000;
+    background: white;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    border-radius: 5px;
+    padding: 0.5rem;
+}
+
+.popup-header {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 5px;
+    margin-bottom: 5px;
+    position: relative;
+}
+
+#popup-close-btn {
+    position: absolute;
+    right: 5px;
+    top: 5px;
+    cursor: pointer;
+    font-size: 24px;
+    color: #5f6368;
+    width: 28px; /* ボタンの幅 */
+    height: 28px; /* ボタンの高さ */
+    line-height: 28px; /* アイコンの縦位置を中央に */
+    text-align: center; /* アイコンの横位置を中央に */
+    border-radius: 50%; /* 丸い形状 */
+}
+
+#popup-close-btn:hover {
+    background-color:#c7c5c5;
+}
+
+#hidden-schedules-list {
+    list-style: none;
+    padding: 0;
+    max-height: 7rem;
+    overflow: auto;
+}
+
+#hidden-schedules-list div {
+    font-size:0.8rem;
+    text-align:left;
+    background-color:#b7f0ff;
+    border-radius:0.25rem;
+    margin:0.3rem;
+    padding:0.2rem;
+    user-select: none;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+/*---------------------------------------------------*/
+.form-wrap {
+	margin:1.6em auto auto;
+	font-size:2em;
+	width:30em;
+	padding:0.25em;
+}
+.msg-err {
+    color:red;
+    font-size:0.8rem;
+    margin-left:7rem;
+}
+/* 共通のフォームスタイル */
+.date-form,
+.title-form,
+.content-form,
+.type-form,
+.todo-check,
+.todo-select {
+    margin-top: 2rem;
+}
+
+/* 共通のラベルスタイル */
+.date-form label,
+.title-form label,
+.content-form label, 
+.type-form label {
+    display: inline-block;
+    width: 6rem;
+    padding-right: 0.5rem;
+    text-align: right;
+}
+
+/* 共通の入力フィールドスタイル */
+.date-form input,
+.title-form input,
+.type-form select,
+.todo-select select,
+.content-form textarea {
+    padding: 0.5rem;
+}
+
+/* 特定の入力フィールドのスタイル */
+.title-form input {
+    width: 24.5rem; /* title-formのinputだけに適用 */
+}
+
+/* プレースホルダーのスタイル */
+.date-form ::placeholder,
+.title-form ::placeholder {
+    color: #b5b5b5;
+}
+
+/* テキストエリアのスタイル */
+.content-form textarea {
+    vertical-align: top;
+}
+.button-group {
+    text-align:center;
+    margin:1.5rem 0;
+}
+
+.action-button, #selectAll {
+	background-color:#1a75ff;
+    border:none;
+    border-radius:0.25rem;
+    color:#fff;
+    padding:0.5rem 1.5rem;
+    margin: 0 0.5rem;
+    font-weight:700;
+}
+.action-button:hover {
+	background-color:#ceebeb;
+}
+
+.delete-button, #deselectAll {
+    background-color:#c7c5c5;
+    border:none;
+    border-radius:0.25rem;
+    color:#fff;
+    padding:0.5rem 1.5rem;
+    margin: 0 0.5rem;
+    font-weight:700;
+}
+.return-button {
+	background-color: #ffc184;
+	border:none;
+    border-radius:0.25rem;
+    color:#fff;
+    padding:0.5rem 1.5rem;
+    margin: 0 0.5rem;
+    font-weight:700;
+}
+
+/* オリジナルのチェックボックスを隠す */
+.todoFlg {
+    display: none;
+}
+
+.todoFlg + span {
+    padding-left: 35px;
+    position: relative;
+    cursor: pointer;
+    user-select: none;
+}
+
+.todoFlg + span:before {
+    content: '';
+    position: absolute;
+    left: 5px;
+    top: 3px;
+    width: 20px;
+    height: 20px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    background-color: #E6E6E6;
+}
+
+.todoFlg:checked + span:before {
+    background-color: #2AA1C0;
+    border-color: #2AA1C0;
+}
+
+.todoFlg:checked + span:after {
+    content: '';
+    position: absolute;
+    left: 11px;
+    top: 5px;
+    width: 6px;
+    height: 12px;
+    border: solid #fff;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+
+.form-row {
+    display: flex; 
+    justify-content: start;
+    align-items: center;
+}
+
+.type-form {
+    margin-right: 4rem;
+}
+
+.todo-check, .todo-select {
+	margin-left: 1rem;	
+}

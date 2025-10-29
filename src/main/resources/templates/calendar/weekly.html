@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+	xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+	layout:decorate="~{layouts/layout}"
+	th:with="title='カレンダー（週間）'" lang="ja">
+    <head>
+        <title>カレンダー（週間）</title>
+        <link th:href="@{/css/calendar.css}" rel="stylesheet">
+        <link th:href="@{/css/weekly.css}" rel="stylesheet">
+		<script src="/js/calendar.js"></script>
+    </head>
+    <body>
+        <div layout:fragment="content">
+	        <form method="POST" th:action="@{/calendar/weekly}">
+	            <div class="calendar-container">
+	                <ul class="calendar-area">
+	                    <li class="area-sub">
+	                    	<div th:replace="~{calendar/subCalendar :: subCalendarFlagment}"></div>
+	                    </li>
+	                    <li class="area-weekly">
+	                        <div class="table-header">
+	                            <div class="header-cell"><div class="calendar-button adjust-time" id ="prevWeekButton">＜</div></div>
+	                            <div class="header-cell"><div class="calendar-button adjust-time" id ="nextWeekButton">＞</div></div>
+	                            <div class="header-cell" th:text="${mainMonth}"></div>
+								<div class="schedule-list">
+								    <th:block th:each="type : ${types}">
+							            <div th:utext="${type.icon} + ' ' + ${type.name}" th:classappend="${'type' +  type.type}"></div>
+									</th:block>
+									<div class="typetask">
+										<i class="fa-regular fa-circle"></i>
+										<i class="fa-solid fa-circle-pause"></i>
+										<i class="fa-solid fa-circle-check"></i> ToDo</div>
+								</div>
+								<div class="transition">
+									<button type="button" class="btn-monthly" th:data-action="@{/calendar/monthly}">月間</button>
+								</div>
+	                        </div>
+	                        <div class="weekly-row first-row">
+	                            <div class="weekly-cell">曜日</div>
+	                            <div class="weekly-cell" th:each="day : ${weekDays}" th:text="${day}"></div>
+	                        </div>
+							<div class="weekly-row second-row">
+	                            <div class="weekly-cell">日</div>
+	                            <div class="weekly-cell" th:each="dayMap : ${weekDates}" th:text="${dayMap.day}" th:classappend="${dayMap.isToday ? 'today' : ''}"></div>
+	                        </div>
+	                        <div class="calendar">
+								<div th:each="user, stat : ${usersList}" th:data-id="${user.id}" class="calendar-row" th:classappend="${stat.even ? 'even-row' : ''}" >
+								    <div class="user-cell" th:text="${user.lastName} + ' ' + ${user.firstName}"></div>
+								    <div th:each="dayMap : ${weekDates}" class="table-cell week-cell"
+								    	 th:object="${dayMap}" th:data-date="*{date}" th:data-action="@{/schedule}" th:data-day="*{day}"
+								         th:id="*{isHoliday ? 'holiday' : ''}">
+								        <div class="schedule-box">
+								            <div th:each="schedule : ${userWeeklyCalendarMap.get(user.id).get(dayMap.day)}" class="schedule" th:object="${schedule}"
+								                 th:classappend="*{'user' + userId} + *{' ' + type}" th:data-key="*{id}" th:data-id="*{userId}" th:data-action="@{/schedule}"
+								                 th:utext="*{title}" th:data-content="*{content}" th:data-time="*{time}" th:data-type="*{type}" draggable="true">
+								            </div>
+								            <div id="schedule-popup" style="display: none;">
+											    <div class="popup-header">
+											        <span id="popup-close-btn">×</span>
+											        <h3 id="popup-date" th:text="*{day}"></h3>
+											    </div>
+											    <ul id="hidden-schedules-list"></ul>
+											</div>
+								        </div>
+								    </div>
+								</div>
+							</div>
+							<div th:class="schedule-content"></div>
+							<input type="hidden" name="sessionId" id="sessionId" th:value="${userSession.id}">
+						    <input type="hidden" name="date2" id="date2" th:value="${date2}">
+						    <input type="hidden" name="direction" id="direction">
+						    <input type="hidden" name="scheduleId" id="scheduleId">
+						    <input type="hidden" name="date" id="date">
+	                    </li>
+	                </ul>
+	            </div>
+	        </form>
+        </div>
+    </body>
+</html>

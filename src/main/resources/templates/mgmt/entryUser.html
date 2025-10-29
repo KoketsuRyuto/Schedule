@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+	xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+	layout:decorate="~{layouts/layout}"
+	th:with="title=${entryUserForm.id != null ? 'ユーザ編集' : 'ユーザ登録'}" lang="ja">
+<head>
+	<title>ユーザ登録・編集</title>
+    <link th:href="@{/css/user.css}" rel="stylesheet">
+	<script src="/js/users.js"></script>
+</head>
+<body>
+	<div layout:fragment="content">
+		<div class="form-container">
+	        <form method="POST" th:action="@{/mgmt/entryUser}" th:object="${entryUserForm}">
+				<div style="margin:2rem;font-size:1.2rem;">
+					<div class="form-group">
+						<div class="msg-err" th:if="${#fields.errors('*')}" th:errors="*{number}"></div>
+						<label for="number">社員番号</label>
+				    	<input type="text" name="number" th:field="*{number}" th:classappend="${#fields.hasErrors('number')} ? 'error'" th:if="*{id == null}" maxlength="3" placeholder="社員番号" />
+			            <th:block th:if="*{id != null}">
+				            <label style="text-align: left;" th:text="*{number}"></label>
+				            <input type="hidden" th:field="*{number}">
+						</th:block>
+				    </div>
+				    <div class="form-group">
+						<div class="msg-err" th:if="${#fields.hasErrors('lastName')}" th:errors="*{lastName}"></div>
+			            <div class="msg-err" th:if="${#fields.hasErrors('firstName')}" th:errors="*{firstName}"></div>
+						<label for="lastName">名称</label>
+				        <input type="text" name="lastName" th:field="*{lastName}" style="width:10rem;"  th:classappend="${#fields.hasErrors('lastName')} ? 'error'" placeholder="姓" />
+				        <input type="text" name="firstName" th:field="*{firstName}" style="width:10rem;"  th:classappend="${#fields.hasErrors('firstName')} ? 'error'" placeholder="名" />
+				    </div>
+				    <div class="form-group">
+						<div class="msg-err" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></div>
+				        <label for="email">Email</label>
+				        <input type="text" name="email" th:field="*{email}" th:classappend="${#fields.hasErrors('email')} ? 'error'" placeholder="sample@hubell.co.jp" />
+				    </div>
+				    <div class="form-group">
+				        <label for="staffType">社員区分</label>
+				        <select name="staffType" class="field-select">
+				        	<th:block th:each="type : ${staffType}">
+						        <option th:value="${type.typeId}" th:text="${type.name}" th:selected="${type.typeId == entryUserForm.staffType}"></option>
+						    </th:block>
+				        </select>
+				    </div>
+				    <div class="button-group">
+						<button type="button" class="action-button" th:data-id="*{id}" th:data-date="*{updatedAt}" 
+						        th:data-insert-action="@{/mgmt/insert}" th:data-update-action="@{/mgmt/update}">登　録</button>
+			            <input type="hidden" name="userId" th:value="*{id}"/>
+			            <input type="hidden" name="updatedAt" th:value="*{updatedAt}"/>
+				    </div>
+				</div>
+			</form>
+		</div>
+    </div>
+</body>
+</html>

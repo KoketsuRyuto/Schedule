@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+	xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+	layout:decorate="~{layouts/layout}">
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+	<div layout:fragment="message(successMessage, errorMessage)">
+		<div th:if="${successMessage != null or errorMessage != null}" class="message-content">
+			<span class="message-close">×</span>
+			<div class="alert" 
+			     th:classappend="${successMessage != null ? 'alert-success' : 'alert-danger'}"
+			     th:text="${successMessage != null ? successMessage : errorMessage}">
+			</div>
+		</div>
+	</div>
+</body>
+</html>

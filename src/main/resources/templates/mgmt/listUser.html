@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+	xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+	layout:decorate="~{layouts/layout}"
+	th:with="title='ユーザ一覧'" lang="ja">
+<head>
+    <title>ユーザ一覧</title>
+    <link th:href="@{/css/user.css}" rel="stylesheet">
+	<script src="/js/users.js"></script>
+</head>
+<body>
+    <div layout:fragment="content">
+		<form method="POST" th:action="@{/mgmt/users}">
+	        <div class="list-wrap">
+	            <div>
+	                <button type="submit" class="new-button" th:data-action="@{/mgmt/entry}">新　規</button>
+	            </div>
+	            <table>
+	                <thead>
+	                    <tr>
+	                        <th style="width:7rem;">社員番号</th>
+	                        <th style="width:6rem;">社員区分</th>
+	                        <th style="width:18rem;">名称</th>
+	                        <th style="width:20rem;">メールアドレス</th>
+	                        <th style="width:6rem;">有効区分</th>
+	                        <th style="width:12rem;">&nbsp;</th>
+	                    </tr>
+	                </thead>
+	                <tbody>
+	                    <tr th:each="user:${list}">
+	                        <td class="text-center" th:text="${user.number}"></td>
+	                        <td class="text-center" th:switch="${user.staffType}">
+								<span th:each="type : ${staffType}"th:case="${type.typeId}" th:text="${type.name}"></span>
+							</td> 
+	                        <td th:text="${user.lastName} + '　' + ${user.firstName}"></td>
+	                        <td th:text="${user.email}"></td>
+	                        <td class="text-center" th:switch="${user.showType}">
+								<span th:each="type : ${showType}" th:case="${type.typeId}" th:text="${type.name}"></span>
+							</td>
+	                        <td>
+								<div class="button-container">
+									<div class="edit-container">
+										<button type="button" class="edit-button" th:data-id="${user.id}"  th:data-date="${user.updatedAt}" th:data-action="@{/mgmt/entry}">編集</button>
+									</div>
+									<div class="delete-container">
+										<button type="button" class="delete-button" th:data-id="${user.id}"
+												th:data-date="${user.updatedAt}" th:data-action="@{/mgmt/delete}" th:if="${user.showType != '9'}">削除</button>
+									</div>
+								</div>
+								<input type="hidden" name="userId" id="userId">
+								<input type="hidden" name="updatedAt" id="updatedAt">
+							</td>
+	                    </tr>
+	                </tbody>
+	            </table>
+	        </div>
+        </form>
+	</div>
+</body>
+</html>

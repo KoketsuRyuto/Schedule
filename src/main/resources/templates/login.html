@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ja" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>スケジュール管理表</title>
+	<link th:href="@{/css/app.css}" rel="stylesheet">
+    <script th:src="@{/webjars/jquery/jquery.min.js}"></script>
+	<script src="/js/app.js"></script>
+</head>
+<body>
+	<!-- メッセージ表示 -->
+    <div layout:replace="~{layouts/messages :: message(${successMessage}, ${errorMessage})}"></div>
+	<form method="POST" th:action="@{/}" th:object="${loginForm}">
+		<div style="width:100%;margin-top:5rem;">
+            <div style="border:1px solid #8d8d8d;border-radius:0.8rem;width:21.25rem;margin:0 auto;padding:1rem;">
+                <div style="font-size:1.5rem;">ログイン</div>
+                <div class="item-group">
+                    <div class="msg-err" th:if="${#fields.hasErrors('loginId')}" th:errors="*{loginId}">loginId error</div>
+                    <input type="text" class="login-number" placeholder="社員番号" maxlength="3" th:field="*{loginId}" />
+                </div>
+                <div class="item-group">
+                    <div class="msg-err" th:if="${#fields.hasErrors('password')}" th:errors="*{password}">password error</div>
+                    <input type="password" placeholder="パスワード" th:field="*{password}" />
+                </div>
+                <div class="login-group">
+                    <button type="button" id="login" th:data-action="@{/login}">ログイン</button >
+                </div>
+            </div>
+	        <input type="hidden" name="param01" value="000">
+	        <input type="hidden" name="param02" value="123">
+		</div>
+    </form>
+</body>
+</html>

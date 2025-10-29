@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+	xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+	layout:decorate="~{layouts/layout}"
+	th:with="title=${scheduleForm.id != null ? '作業予定編集' : '作業予定登録'}" lang="ja">
+<head>
+	<title>作業予定登録</title>
+	<link th:href="@{/css/calendar.css}" rel="stylesheet">
+	<script src="/js/calendar.js"></script>
+</head>
+<body>
+	<div layout:fragment="content">
+		<form method="POST" th:action="@{/}" th:object="${scheduleForm}">
+			<div class="form-wrap">
+				<div class="date-form">
+					<div class="msg-err" th:if="${#fields.hasErrors('date')}" th:errors="*{date}"></div>
+					<div class="msg-err" th:if="${#fields.hasErrors('timeFrom')}" th:errors="*{timeFrom}"></div>
+					<div class="msg-err" th:if="${#fields.hasErrors('timeTo')}" th:errors="*{timeTo}"></div>
+					<div class="msg-err" th:if="${#fields.hasErrors('timeCheck')}" th:errors="*{timeCheck}"></div>
+			        <label for="date">作業予定</label>
+			        <input type="date" name="date" th:field="*{date}" th:classappend="${#fields.hasErrors('date')} ? 'error'" max="9999-12-31" autofocus>
+			        <input type="time" name="timefrom" th:field="*{timeFrom}" th:classappend="${#fields.hasErrors('timeCheck')} ? 'error'">
+			        <span>～</span>
+			        <input type="time" name="timeto" th:field="*{timeTo}" th:classappend="${#fields.hasErrors('timeCheck')} ? 'error'"> 
+				</div>
+				<div class="form-row">
+					<div class="type-form">
+				        <label for="scheduleType">予定区分</label>
+				        <select name="scheduleType" class="field-select type-select">
+				        	<th:block th:each="type : ${scheduleType}">
+						        <option th:value="${type.typeId}" th:text="${type.name}" th:selected="${type.typeId == (scheduleForm.scheduleType != null ? scheduleForm.scheduleType : 5)}"></option>
+						    </th:block>
+				        </select>
+				    </div>
+				    <div class="todo-check">
+						<label for="todoFlg">
+			                <input type="checkbox" id="todoFlg" name="todoFlg" class="todoFlg" value="1" th:checked="*{todoFlg} == '1'"/>
+			                <span>ToDoとして登録</span>
+			            </label>
+					</div>
+				    <div class="todo-select" id="todoSelect">
+			            <select name="todoStatus" class="field-select">
+				        	<th:block th:each="type : ${todoType}">
+						        <option th:value="${type.typeId}" th:text="${type.name}" th:selected="${type.typeId == (scheduleForm.todoStatus != null ? scheduleForm.todoStatus : 1)}"></option>
+						    </th:block>
+				        </select>
+					</div>
+				</div>
+				<div class="title-form">
+					<div class="msg-err" th:if="${#fields.hasErrors('title')}" th:errors="*{title}"></div>
+			        <label for="title">件名</label>
+			        <input type="text" name="title" th:field="*{title}" th:classappend="${#fields.hasErrors('title')} ? 'error'">
+				</div>
+				<div class="content-form">
+					<div class="msg-err" th:if="${#fields.hasErrors('content')}" th:errors="*{content}"></div>
+			        <label for="content">内容</label>
+			        <textarea name="title" th:field="*{content}" rows="10" cols="50"
+			        		th:classappend="${#fields.hasErrors('content')} ? 'error'">
+					</textarea>
+				</div>
+				<div class="button-group">
+					<button type="button" class="action-button" th:data-id="*{id}" th:data-date="*{updatedAt}" 
+					        th:data-insert-action="@{/schedule/insert}" th:data-update-action="@{/schedule/update}">登　録</button>
+			        <th:block th:unless="*{id == null}">
+				        <button type="button" class="delete-button" th:data-id="*{id}" th:data-date="*{updatedAt}" 
+				        		th:data-delete-action="@{/schedule/delete}">削　除</button>
+					</th:block>
+					<button type="button" class="return-button" th:data-action="@{/calendar/monthly}"
+							th:data-date="*{date}">戻　る</button>
+		            <input type="hidden" name="scheduleId" th:value="*{id}"/>
+		            <input type="hidden" name="date2" class="date2" th:value="*{date}"/>
+		            <input type="hidden" name="updatedAt" th:value="*{updatedAt}"/>
+			    </div>
+			</div>
+		</form>
+	</div>
+</body>
+</html>

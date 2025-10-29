@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+	xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+	layout:decorate="~{layouts/layout}"
+	th:with="title='カレンダー（月間）'">
+    <head>
+        <title>カレンダー（月間）</title>
+        <link th:href="@{/css/calendar.css}" rel="stylesheet">
+        <link th:href="@{/css/monthly.css}" rel="stylesheet">
+		<script src="/js/calendar.js"></script>
+		<style th:inline="css">
+		    :root {
+		        --week-height: calc((100% - 69px) / [[${mainCalendar.size}]]);
+		    }
+		
+		    .calendar-area .area-monthly .table-row:nth-child(n+3) {
+		        height: var(--week-height);
+		    }
+		</style>
+    </head>
+    <body>
+		<div layout:fragment="content">
+	        <form method="POST" th:action="@{/calendar/monthly}">
+	            <div class="calendar-container">
+	                <ul class="calendar-area">
+	                    <li class="area-sub">
+	                    	<div th:replace="~{calendar/subCalendar :: subCalendarFlagment}"></div>
+	                    </li>
+	                    <li class="area-monthly">
+	                        <div class="table-header">
+	                            <div class="table-cell"><div class="calendar-button adjust-time" id ="prevMonthButton">＜</div></div>
+	                            <div class="table-cell"><div class="calendar-button adjust-time" id ="nextMonthButton">＞</div></div>
+	                            <div class="table-cell" th:text="${mainMonth}"></div>
+	                            <div class="transition">
+									<button type="button" class="btn-weekly" th:data-action="@{/calendar/weekly}">週間</button>
+								</div>
+	                        </div>
+	                        <div class="table-row">
+	                            <div class="table-cell" th:each="day : ${weekDays}" th:text="${day}"></div>
+	                        </div>
+						    <div class="table-row" th:each="week, weekStat : ${mainCalendar}">
+							    <div th:each="day : ${week}" class="table-cell day-cell" 
+							         th:object="${day}" th:data-date="*{date}" th:data-action="@{/schedule}" th:data-day="*{day}"
+							         th:classappend="*{isNotThisMonth ? 'not-this-month' : ''}"
+							         th:id="*{isHoliday ? 'holiday' : ''}">
+							        <div>
+							            <div class="days" th:classappend="*{isToday} ? 'today' : ''" th:text="*{day}"></div>
+							        </div>
+							        <div class="schedule-box">
+										<th:block th:unless="*{#lists.isEmpty(schedules)}" th:each="schedule : *{schedules}" th:object="${schedule}">
+								            <div th:class="schedule" th:classappend="*{'user' + userId} + *{' ' + color}" th:data-key="*{id}" th:data-id="*{userId}" th:data-flg="*{todoFlg}"
+								                 th:data-action="@{/schedule}" th:utext="*{title}" th:data-content="*{content}" th:data-time="*{time}" th:data-color="*{color}" draggable="true"></div>
+										</th:block>
+										<div id="schedule-popup" style="display: none;">
+										    <div class="popup-header">
+										        <span id="popup-close-btn">×</span>
+										        <h3 id="popup-date"></h3>
+										    </div>
+										    <ul id="hidden-schedules-list"></ul>
+										</div>
+							        </div>
+							    </div>
+							</div>
+						    <div th:class="schedule-content"></div>
+						    <input type="hidden" name="sessionId" id="sessionId" th:value="${userSession.id}">
+						    <input type="hidden" name="date2" id="date2" th:value="${date2}">
+						    <input type="hidden" name="direction" id="direction">
+						    <input type="hidden" name="scheduleId" id="scheduleId">
+						    <input type="hidden" name="date" id="date">
+	                    </li>
+	                </ul>
+	            </div>
+	            <div class="modal" id="modal" th:classappend="${type}">
+	                <div class="overlay"></div>
+	                <div class="modal-wrapper">
+	                    <div class="modal-contents">
+		                    <span class="modal-close">✕</span>
+		                    <div class="modal-content" th:utext="${message}"></div>
+		                </div>
+	                </div>
+	            </div>
+	        </form>
+	    </div>
+    </body>
+</html>

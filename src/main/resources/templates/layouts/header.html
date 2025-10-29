@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+	xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+	layout:decorate="~{layouts/layout}">
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" th:href="@{/css/app.css}">
+
+</head>
+<body>
+	<div layout:fragment="header(title)" class="header-group">
+        <ul>
+            <li class="screen-title" th:text="${title}">デフォルトタイトル</li>
+            <li class="screen-menu">
+                <span class="name" th:text="${userSession.name}"></span>
+                <span class="menu-hamburger">
+                    <span></span><span></span><span></span>
+                    <ul>
+                        <li th:if="${currentUrl != '/calendar/monthly'}" th:data-src="@{/calendar/monthly}">カレンダー（月間）</li>
+                        <li th:if="${currentUrl != '/calendar/weekly'}" th:data-src="@{/calendar/weekly}">カレンダー（週間）</li>
+                        <li th:if="${currentUrl != '/schedule'}" th:data-src="@{/schedule}">作業予定登録</li>
+                        <li th:if="${currentUrl != '/password'}" th:data-src="@{/password}">パスワード変更</li>
+                        <li th:if="${userSession.type == '9' && currentUrl != '/mgmt/users'}" th:data-src="@{/mgmt/users}">ユーザ一覧</li>
+                        <li th:if="${userSession.type == '9' && currentUrl != '/holiday'}" th:data-src="@{/holiday}">営業日設定</li>
+                        <li th:data-src="@{/logout}">ログアウト</li>
+                    </ul>
+                </span>
+            </li>
+        </ul>
+    </div>
+</body>
+</html>

@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+	<head>
+		<meta charset="UTF-8">
+		<title>logout</title>
+		<script th:src="@{/webjars/jquery/jquery.min.js}"></script>
+	</head>
+	<body>
+        <form method="POST" th:action="@{/logout}"></form>
+        <script type="text/javascript">
+        $(function(){
+			$("form").submit();
+        });
+        </script>
+	</body>
+</html>

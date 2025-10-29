@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+	<li class="area-sub" >
+        <div th:fragment="subCalendarFlagment">
+            <div class="sub-wrap">
+                <table>
+                    <tbody id="calendar-container">
+                        <tr>
+                            <td colspan="5" style="text-align:left;" id="subMonth" th:text="${subMonth}"></td>
+                            <input type="hidden" name="date1" id="date1" th:value="${date1}">
+                            <input type="hidden" name="subDirection" id="subDirection">
+                            <td class="calendar-button" id ="prevMonth"><div>＜</div></td>
+                            <td class="calendar-button" id ="nextMonth"><div>＞</div></td>
+                        </tr>
+                        <tr>
+                            <th th:each="day : ${weekDays}" th:text="${day}"></th>
+                        </tr>
+				        <tr th:if="${subCalendar != null}" th:each="week : ${subCalendar}" class="subCalendar">
+						    <td th:each="day : ${week}" th:object="${day}" 
+						        th:classappend="*{isToday} ? 'today' : (*{isNotThisMonth} ? 'not-this-month' : '')">
+						        <div class="day" th:text="*{day}" th:data-date="*{date}"></div>
+						    </td>
+						</tr>
+                    </tbody>
+                </table>
+            </div>
+            <th:block th:if="${currentUrl != '/calendar/weekly'}">
+				<div class="todo-group">
+					<label class="todoCheckBox">
+					    <input type="checkbox" name="todoFlg" th:checked="${todoChecked}"/>
+					    <span class="todo-text">ToDoを表示</span>
+					</label>
+				</div>
+			</th:block>
+            <div class="button-group">
+				<input type="button" id="selectAll" value="全選択">
+				<input type="button" id="deselectAll" value="全解除">
+			</div>
+            <div class="users-list">
+			    <ul th:each="user : ${users}">
+			        <li>
+			            <label>
+			                <input type="checkbox" th:value="${user.id}" name="selectedUserIds" th:classappend="${user.color}" class="userCheckBox" th:data-color="${user.color}" th:checked="${selectedUserIds.contains(user.id)}"/>
+			                <span th:text="${user.lastName} + '　' + ${user.firstName}">ユーザー名</span>
+			            </label>
+			        </li>
+			    </ul>
+			</div>
+        </div>
+    </li>
+</body>
+</html>

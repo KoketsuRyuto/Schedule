@@ -1,0 +1,83 @@
+@charset "UTF-8";
+
+.area-monthly {
+    border-left: 0.1rem solid #c7c5c5;
+}
+.area-monthly .table-header {
+    display: flex; /* Flexbox コンテナとして設定 */
+    justify-content: space-between; /* 左側の要素と右側の要素の間にスペースを作る */
+    align-items: center;
+    width: 100%;
+    font-size: 1.3rem;
+}
+
+.area-monthly .table-cell,
+.area-monthly .transition {
+    flex: none;
+}
+
+.area-monthly .transition {
+	margin-left: auto;
+	margin-right: 5rem;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.area-monthly .table-header .table-cell {
+    display: inline-table;
+    margin-left: 0.25rem;
+}
+.area-monthly .table-header .table-cell:nth-of-type(3) {
+    padding-left: 0.5rem;
+    width: 10rem;
+}
+.area-monthly .table-header .table-cell:nth-child(-n+2) {
+    width: 2rem;
+    text-align: center;
+    border: 0.1rem solid #c7c5c5;
+    border-radius: 0.25rem;
+}
+.area-monthly .table-header .table-cell:nth-child(-n+2) div:hover {
+    background-color: #c7c5c5;
+}
+.area-monthly .table-row {
+    text-align: center;
+    width: 100%;
+    display: table;
+    table-layout: fixed;
+}
+.area-monthly .table-row .table-cell {
+    width: 14%;
+    display: table-cell;
+}
+.area-monthly .table-row:nth-child(n+3) .table-cell {
+    border-left: 0.1rem solid #c7c5c5;
+    border-top: 0.1rem solid #c7c5c5;
+}
+.area-monthly .table-row:nth-child(n+3) .table-cell:nth-of-type(1) {
+    border-left: none;
+}
+.area-monthly .table-row:nth-child(n+3) div:nth-of-type(1) {
+    margin-top: 0.2rem;
+    margin-bottom: 0.4rem;
+}
+.area-monthly .table-row:nth-child(n+3) div:nth-of-type(2) .schedule {
+    font-size:0.8rem;
+    text-align:left;
+    background-color:#b7f0ff;
+    border-radius:0.25rem;
+    margin:0.15rem;
+    padding:0.1rem 0.2rem;
+    user-select: none;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.area-monthly .table-row:nth-child(n+3) div:nth-of-type(1) .today {
+    width:2.5rem;
+    background-color:blue;
+    color:#fff;
+    border-radius:50%;
+    margin:0 auto;
+}

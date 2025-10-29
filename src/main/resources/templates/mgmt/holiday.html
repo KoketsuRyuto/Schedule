@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+	xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+	layout:decorate="~{layouts/layout}"
+	th:with="title='営業日設定'" lang="ja">
+<head>
+	<title>営業日設定</title>
+    <link th:href="@{/css/holiday.css}" rel="stylesheet">
+	<script src="/js/holiday.js"></script>
+</head>
+<body>
+	<div layout:fragment="content">
+        <form method="POST" th:action="@{/holiday}">
+			<div class="item-group">
+                <label for="loginId">対象年</label>
+                <select name="year" style="font-size:1.25rem;" autofocus>
+		        	<th:block th:each="year : ${years}">
+				        <option th:text="${year}" th:value="${year}" th:selected="${year == currentYear}"></option>
+				    </th:block>
+		        </select>
+                <div class="calendar-area">
+					<ul>
+						<li th:each="monthly, stat : ${calendar}">
+							<table>
+								<tbody>
+									<tr>
+										<td colspan="7" th:text="${currentYear + '年' + stat.count + '月'}"></td>
+									</tr>
+									<tr>
+										<th th:each="day : ${weekDays}" th:text="${day}"></th>
+									</tr>
+									<tr th:each="weekly : ${monthly.value}">
+									    <td th:each="cell : ${weekly}">
+									        <th:block th:if="${cell.isEmpty()}">
+									            &nbsp;
+									        </th:block>
+									        <th:block th:unless="${cell.isEmpty()}">
+									            <label th:classappend="${cell.dayType}">
+									                <span th:text="${cell.day}">1</span>
+									                <input type="checkbox" name="dates" th:value="${cell.date}" 
+									                       th:checked="${#lists.contains(dates, cell.date)}" />
+									            </label>
+									        </th:block>
+									    </td>
+	                                </tr>
+								</tbody>
+							</table>
+						</li>
+					</ul>
+				</div>
+            </div>
+            <div class="button-group">
+                <button type="button" th:data-src="@{/holiday/entry}">登　録</button>
+            </div>
+		</form>
+    </div>
+</body>
+</html>
